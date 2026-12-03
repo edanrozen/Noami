@@ -86,6 +86,11 @@
       '<div class="cap"><strong>' + esc(title) + '</strong><span>' + esc(note) + '</span></div></a>';
   }
 
+  function viewAccessories() {
+    return '<div class="page"><div class="page-head"><div class="eyebrow">ND ATELIER</div><h1>Accessories</h1></div>' +
+      grid(byDrop('accessories')) + '</div>';
+  }
+
   function viewShop() {
     return '<div class="page"><div class="page-head"><div class="eyebrow">ND ATELIER</div><h1>Shop all</h1></div>' +
       grid(state.products) + '</div>';
@@ -101,7 +106,9 @@
           return tile('#/lessentiel/' + d.id, d.cover, d.title, d.note || '');
         }).join('') + '</div></div>';
     }
-    if (which === 'all') { list = state.products; title = 'All'; }
+    if (which === 'all') {
+      list = state.products.filter(function (p) { return p.drop !== 'accessories'; }); title = 'All';
+    }
     else { list = byDrop(which); title = dropTitle(which) || 'L’essentiel'; }
     return '<div class="page"><div class="page-head"><div class="eyebrow">L’essentiel</div><h1>' + esc(title) + '</h1></div>' +
       dropTabs(which) + grid(list) + '</div>';
@@ -121,7 +128,9 @@
     return '<div class="product">' +
       '<div class="gallery">' + thumbs + '<div class="stage"><img id="stageImg" src="' + esc(imgs[0]) + '" alt="' + esc(full) + '"></div></div>' +
       '<div class="info">' +
-        '<a class="back" href="#/lessentiel/' + esc(p.drop) + '">← ' + esc(dropTitle(p.drop) || 'Back') + '</a>' +
+        (p.drop === 'accessories'
+          ? '<a class="back" href="#/accessories">← Accessories</a>'
+          : '<a class="back" href="#/lessentiel/' + esc(p.drop) + '">← ' + esc(dropTitle(p.drop) || 'Back') + '</a>') +
         '<h1>' + esc(p.name) + '</h1><p class="sub-t">' + esc(p.subtitle) + '</p>' +
         '<p class="price">' + (p.soldOut ? 'Sold out' : money(p.price)) + '</p>' +
         '<p>' + esc(p.description) + '</p>' +
@@ -167,10 +176,16 @@
     else if (top === 'lessentiel') html = viewEssentiel(parts[1]);
     else if (top === 'product') html = viewProduct(parts[1]);
     else if (top === 'custom') html = viewCustom();
+    else if (top === 'accessories') html = viewAccessories();
     else html = viewNotFound();
     app.innerHTML = html;
     window.scrollTo(0, 0);
-    setActiveNav(top === 'product' ? 'lessentiel' : top, parts[1]);
+    var navTop = top;
+    if (top === 'product') {
+      var cur = state.products.filter(function (x) { return x.slug === parts[1]; })[0];
+      navTop = cur && cur.drop === 'accessories' ? 'accessories' : 'lessentiel';
+    }
+    setActiveNav(navTop, parts[1]);
     bindView(top);
     closeMenu();
     document.title = 'ND ATELIER — Handcrafted leather bags';
