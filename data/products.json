@@ -10,13 +10,13 @@
       "id": "drop-2",
       "title": "Drop 2",
       "cover": "assets/img/mocha-open.jpg",
-      "note": "Everyday leather."
+      "note": "Mocha, burgundy, teal & more."
     },
     {
       "id": "drop-3",
       "title": "Drop 3",
-      "cover": "assets/img/teal-python.jpg",
-      "note": "Texture & depth."
+      "cover": "assets/img/black-croc.jpg",
+      "note": "Croc & crackle."
     },
     {
       "id": "more",
@@ -42,24 +42,6 @@
         "Metallic croc-embossed leather",
         "Long shoulder strap",
         "Magnetic snap closure",
-        "Hand-stitched"
-      ],
-      "soldOut": false
-    },
-    {
-      "slug": "envelope-clutch-rose-gold-croc",
-      "name": "Envelope Clutch",
-      "subtitle": "in Rosé Gold Croc",
-      "price": 640,
-      "drop": "drop-1",
-      "images": [
-        "assets/img/croc-clutch.jpg"
-      ],
-      "description": "A slim envelope clutch in the same rosé gold croc, with a hot-pink lining and two magnetic closures.",
-      "details": [
-        "Metallic croc-embossed leather",
-        "Pink leather lining",
-        "Two magnetic closures",
         "Hand-stitched"
       ],
       "soldOut": false
@@ -125,7 +107,7 @@
       "name": "L'essentiel 05",
       "subtitle": "in Teal Python",
       "price": 980,
-      "drop": "drop-3",
+      "drop": "drop-2",
       "images": [
         "assets/img/teal-python.jpg"
       ],
@@ -134,6 +116,41 @@
         "Python-embossed leather",
         "Suede lining",
         "Magnetic snap closure",
+        "Hand-stitched"
+      ],
+      "soldOut": false
+    },
+    {
+      "slug": "envelope-clutch-rose-gold-croc",
+      "name": "Envelope Clutch",
+      "subtitle": "in Rosé Gold Croc",
+      "price": 640,
+      "drop": "drop-2",
+      "images": [
+        "assets/img/croc-clutch.jpg"
+      ],
+      "description": "A slim envelope clutch in the same rosé gold croc, with a hot-pink lining and two magnetic closures.",
+      "details": [
+        "Metallic croc-embossed leather",
+        "Pink leather lining",
+        "Two magnetic closures",
+        "Hand-stitched"
+      ],
+      "soldOut": false
+    },
+    {
+      "slug": "mini-crossbody-mocha",
+      "name": "Mini Crossbody",
+      "subtitle": "in Mocha Leather",
+      "price": 680,
+      "drop": "drop-2",
+      "images": [
+        "assets/img/mocha-crossbody.jpg"
+      ],
+      "description": "A small crossbody with a long, knotted strap — just enough room for your essentials.",
+      "details": [
+        "Full-grain leather",
+        "Long knotted strap",
         "Hand-stitched"
       ],
       "soldOut": false
@@ -170,23 +187,6 @@
         "Crackle leather",
         "Taupe lining",
         "Magnetic snap closure",
-        "Hand-stitched"
-      ],
-      "soldOut": false
-    },
-    {
-      "slug": "mini-crossbody-mocha",
-      "name": "Mini Crossbody",
-      "subtitle": "in Mocha Leather",
-      "price": 680,
-      "drop": "more",
-      "images": [
-        "assets/img/mocha-crossbody.jpg"
-      ],
-      "description": "A small crossbody with a long, knotted strap — just enough room for your essentials.",
-      "details": [
-        "Full-grain leather",
-        "Long knotted strap",
         "Hand-stitched"
       ],
       "soldOut": false
