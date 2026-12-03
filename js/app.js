@@ -151,6 +151,7 @@
           '<label>Email<input id="c-email" type="email" autocomplete="email" required></label>' +
           '<label>Tell us exactly what you have in mind<textarea id="c-notes" rows="6" required placeholder="Shape, leather, colour, lining, size, strap length, inspiration\u2026 anything you\u2019d like."></textarea></label>' +
           '<button class="btn" type="submit">Send request</button>' +
+          '<p class="note" id="cmsg" role="status" style="margin:0"></p>' +
         '</form>' +
         '<p class="note">' + esc(state.site.payment_note) + '</p>' +
       '</div></div>';
@@ -208,12 +209,35 @@
       });
     }
     if (top === 'custom') {
-      document.getElementById('cform').addEventListener('submit', function (e) {
+      var form = document.getElementById('cform');
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
         var v = function (id) { return document.getElementById(id).value.trim(); };
-        var msg = 'Hi! I\u2019d like a custom bag.\n\n' + v('c-notes') +
-          '\n\nName: ' + v('c-name') + '\nEmail: ' + v('c-email');
-        window.open(waLink(msg), '_blank', 'noopener');
+        var btn = form.querySelector('button');
+        var msgEl = document.getElementById('cmsg');
+        btn.disabled = true; btn.textContent = 'Sending\u2026'; msgEl.textContent = '';
+        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(state.site.orderEmail), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'New custom request \u2014 ' + v('c-name'),
+            _template: 'table',
+            _captcha: 'false',
+            name: v('c-name'),
+            email: v('c-email'),
+            message: v('c-notes')
+          })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res.success === true || res.success === 'true') {
+            form.innerHTML = '<p style="font-family:var(--serif);font-size:22px;margin:0 0 8px">Thank you.</p>' +
+              '<p style="color:var(--muted);margin:0">We got your request and will get back to you by email soon.</p>';
+          } else { throw new Error(res.message || 'failed'); }
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = 'Send request';
+          msgEl.innerHTML = 'Something went wrong. Please try again, or <a class="link-u" target="_blank" rel="noopener" href="' +
+            waLink('Hi! I\u2019d like a custom bag.\n\n' + v('c-notes') + '\n\nName: ' + v('c-name') + '\nEmail: ' + v('c-email')) +
+            '">send it on WhatsApp</a>.';
+        });
       });
     }
   }
