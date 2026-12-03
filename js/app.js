@@ -187,11 +187,14 @@
   }
 
   function setActiveNav(top, sub) {
-    document.querySelectorAll('.nav > li > a').forEach(function (a) {
-      a.classList.toggle('active', a.dataset.route === top);
+    var inShop = ['shop', 'lessentiel', 'accessories'].indexOf(top) > -1;
+    document.querySelectorAll('.nav a[data-route]').forEach(function (a) {
+      var r = a.dataset.route;
+      a.classList.toggle('active', r === top || (r === 'shop' && inShop));
     });
-    var li = document.querySelector('.has-sub');
-    li.classList.toggle('open', top === 'lessentiel');
+    document.querySelectorAll('.nav li.has-sub').forEach(function (li) {
+      li.classList.toggle('open', li.dataset.open.split(',').indexOf(top) > -1);
+    });
     document.querySelectorAll('#subNav a').forEach(function (a) {
       a.classList.toggle('active', top === 'lessentiel' && a.dataset.sub === sub);
     });

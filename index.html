@@ -21,12 +21,16 @@
     <a href="#/" class="logo"><img src="assets/img/logo.png" alt="ND ATELIER"></a>
     <ul class="nav">
       <li><a href="#/custom" data-route="custom">Custom</a></li>
-      <li class="has-sub">
-        <a href="#/lessentiel" data-route="lessentiel">L’essentiel</a>
-        <ul class="sub" id="subNav"></ul>
+      <li class="has-sub" data-open="shop,lessentiel,accessories">
+        <a href="#/shop" data-route="shop">Shop all</a>
+        <ul class="sub">
+          <li class="has-sub" data-open="lessentiel">
+            <a href="#/lessentiel" data-route="lessentiel">L’essentiel</a>
+            <ul class="sub" id="subNav"></ul>
+          </li>
+          <li><a href="#/accessories" data-route="accessories">Accessories</a></li>
+        </ul>
       </li>
-      <li><a href="#/accessories" data-route="accessories">Accessories</a></li>
-      <li><a href="#/shop" data-route="shop">Shop all</a></li>
     </ul>
     <div class="side-foot">
       <a href="#" id="igLink" target="_blank" rel="noopener">Instagram</a>

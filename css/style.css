@@ -34,8 +34,9 @@ main:focus { outline: none; }
 }
 .nav > li > a:hover, .nav > li > a.active { color: var(--ink); }
 .sub { display: none; padding: 2px 0 8px 14px; }
-.has-sub.open .sub { display: block; }
-.sub a { display: block; padding: 4px 0; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.has-sub.open > .sub { display: block; }
+.sub a { display: block; padding: 5px 0; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.sub .sub { padding-bottom: 4px; }
 .sub a:hover, .sub a.active { color: var(--ink); }
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .side-foot a:hover { color: var(--ink); }
