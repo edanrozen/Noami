@@ -56,7 +56,8 @@
 
   // ---------- views ----------
   function viewHome() {
-    var latest = state.drops.filter(function (d) { return d.id !== 'more' && byDrop(d.id).length; }).pop();
+    var latest = state.drops.filter(function (d) { return d.id === state.site.featuredDrop; })[0] ||
+      state.drops.filter(function (d) { return d.id !== 'more' && byDrop(d.id).length; }).pop();
     var feat = latest ? byDrop(latest.id) : state.products.slice(0, 3);
     var heroImgs = (state.site.hero || []).slice(0, 3);
     return '' +
