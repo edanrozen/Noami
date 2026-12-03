@@ -142,21 +142,15 @@
 
   function viewCustom() {
     var c = state.site.custom;
-    function sel(id, label, opts) {
-      return '<label>' + label + '<select id="' + id + '">' + opts.map(function (o) {
-        return '<option>' + esc(o) + '</option>';
-      }).join('') + '</select></label>';
-    }
     return '<div class="custom">' +
       '<div class="photo"><img src="assets/img/croc-lifestyle-shoulder.jpg" alt="" style="object-position:55% 70%"></div>' +
       '<div><div class="eyebrow">Made to order</div><h1 style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:6px 0 0">Custom</h1>' +
         '<p style="color:var(--muted);max-width:460px">' + esc(c.intro) + '</p>' +
         '<form class="cform" id="cform">' +
-          sel('c-shape', 'Shape', c.shapes) + sel('c-leather', 'Leather', c.leathers) +
-          sel('c-color', 'Colour', c.colors) + sel('c-lining', 'Lining', c.linings) +
-          '<label>Notes<textarea id="c-notes" rows="3" placeholder="Size, strap length, anything else…"></textarea></label>' +
-          '<label>Your name<input id="c-name" type="text" autocomplete="name"></label>' +
-          '<button class="btn" type="submit">Send request on WhatsApp</button>' +
+          '<label>Full name<input id="c-name" type="text" autocomplete="name" required></label>' +
+          '<label>Email<input id="c-email" type="email" autocomplete="email" required></label>' +
+          '<label>Tell us exactly what you have in mind<textarea id="c-notes" rows="6" required placeholder="Shape, leather, colour, lining, size, strap length, inspiration\u2026 anything you\u2019d like."></textarea></label>' +
+          '<button class="btn" type="submit">Send request</button>' +
         '</form>' +
         '<p class="note">' + esc(state.site.payment_note) + '</p>' +
       '</div></div>';
@@ -216,11 +210,9 @@
     if (top === 'custom') {
       document.getElementById('cform').addEventListener('submit', function (e) {
         e.preventDefault();
-        var v = function (id) { return document.getElementById(id).value; };
-        var msg = 'Hi! I’d like a custom bag.\n' +
-          'Shape: ' + v('c-shape') + '\nLeather: ' + v('c-leather') + '\nColour: ' + v('c-color') +
-          '\nLining: ' + v('c-lining') + (v('c-notes') ? '\nNotes: ' + v('c-notes') : '') +
-          (v('c-name') ? '\n— ' + v('c-name') : '');
+        var v = function (id) { return document.getElementById(id).value.trim(); };
+        var msg = 'Hi! I\u2019d like a custom bag.\n\n' + v('c-notes') +
+          '\n\nName: ' + v('c-name') + '\nEmail: ' + v('c-email');
         window.open(waLink(msg), '_blank', 'noopener');
       });
     }
