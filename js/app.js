@@ -101,7 +101,8 @@
     if (!which) {
       // landing: drop tiles
       return '<div class="page"><div class="page-head"><div class="eyebrow">Collection</div><h1>L’essentiel</h1>' +
-        '<p>The small everyday bag, released in numbered drops.</p></div>' +
+        '<p class="sub-t" style="font-family:var(--serif);font-style:italic;font-size:17px;margin-top:4px">' + esc(state.site.lessentiel.subtitle) + '</p>' +
+        '<p>' + esc(state.site.lessentiel.text) + '</p></div>' +
         '<div class="tiles">' + state.drops.map(function (d) {
           return tile('#/lessentiel/' + d.id, d.cover, d.title, d.note || '');
         }).join('') + '</div></div>';
@@ -157,6 +158,16 @@
       '</div></div>';
   }
 
+  function viewAbout() {
+    var a = state.site.about;
+    return '<div class="custom">' +
+      '<div class="photo"><img src="assets/img/croc-lifestyle-hand.jpg" alt="" style="object-position:60% 60%"></div>' +
+      '<div><div class="eyebrow">ND ATELIER</div><h1 style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:6px 0 24px">' + esc(a.title) + '</h1>' +
+        a.paragraphs.map(function (t) { return '<p style="max-width:480px;margin:0 0 16px">' + esc(t) + '</p>'; }).join('') +
+        '<p style="margin-top:28px"><a class="link-u" href="#/lessentiel">Discover L’essentiel</a></p>' +
+      '</div></div>';
+  }
+
   function viewNotFound() {
     return '<div class="page"><div class="page-head"><h1>Page not found</h1><p><a class="link-u" href="#/">Back home</a></p></div></div>';
   }
@@ -172,6 +183,7 @@
     else if (top === 'product') html = viewProduct(parts[1]);
     else if (top === 'custom') html = viewCustom();
     else if (top === 'accessories') html = viewAccessories();
+    else if (top === 'about') html = viewAbout();
     else html = viewNotFound();
     app.innerHTML = html;
     window.scrollTo(0, 0);

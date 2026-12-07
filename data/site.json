@@ -16,5 +16,18 @@
     "assets/img/croc-lifestyle-hand.jpg"
   ],
   "featuredDrop": "drop-1",
-  "orderEmail": "ndatelier5@gmail.com"
+  "orderEmail": "ndatelier5@gmail.com",
+  "about": {
+    "title": "About us",
+    "paragraphs": [
+      "My name is Naomi. Ever since I was a kid I’ve loved fashion, design and sewing, and I knew I would do something that belongs to this world.",
+      "I always wanted to open my own brand, but I wanted something new — something less made and remade… That’s when I fell in love with leather: all the textures and the colours. I learned how to sew with leather and shared it with everyone.",
+      "In this brand there is no manufacturer. There is only me, in my room, making your bag.",
+      "This is why the bags are low stock and don’t come back. They are handmade, from small hides of leather."
+    ]
+  },
+  "lessentiel": {
+    "subtitle": "the essential, in French",
+    "text": "The bag you can wear everywhere. It will stay with you for many years, because everything is genuine leather and handcrafted. Our first collection."
+  }
 }
