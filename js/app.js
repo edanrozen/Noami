@@ -159,7 +159,7 @@
         '<p>' + esc(p.description) + '</p>' +
         '<ul class="details">' + (p.details || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
         cta +
-        (p.soldOut ? '' : '<a class="btn ghost" style="margin-top:10px" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener">Pay with Bit \u2014 ' + money(p.price) + '</a>') +
+        (p.soldOut ? '' : '<a class="btn-bit" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener"><img src="assets/img/bit-logo.svg" alt="bit"><span>Pay ' + money(p.price) + ' with Bit</span></a>') +
         (p.soldOut ? '' : '<p class="note">' + esc(state.site.payment_note) + '</p><p class="note" style="margin-top:6px">' + esc(state.site.shipping.text) + '</p>') +
       '</div></div>';
   }
@@ -314,7 +314,7 @@
     document.getElementById('fTt').href = state.site.tiktok;
     document.getElementById('fMail').href = 'mailto:' + state.site.email;
     document.getElementById('footInfo').innerHTML =
-      '<div>' + esc(state.site.payment_note) + ' <a class="link-u" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener">Pay with Bit</a></div><div>' + esc(state.site.shipping.text) + '</div>';
+      '<div>' + esc(state.site.payment_note) + ' <a class="bit-inline" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener"><img src="assets/img/bit-logo.svg" alt="bit"> Pay with Bit</a></div><div>' + esc(state.site.shipping.text) + '</div>';
     document.getElementById('subNav').innerHTML = state.drops.map(function (d) {
       return '<li><a href="#/lessentiel/' + esc(d.id) + '" data-sub="' + esc(d.id) + '">' + esc(d.title) + '</a></li>';
     }).join('');
