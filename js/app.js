@@ -63,12 +63,13 @@
     var hero = state.site.hero || {};
     var href = '#/lessentiel' + (latest ? '/' + latest.id : '');
     var heroHtml;
+    var heroBtn = '<a class="hero-btn" href="' + href + '">View ' + esc(latest ? latest.title : 'the drop') + '</a>';
     if (hero.video) {
       heroHtml = '<section class="hero-poster"><a href="' + href + '" aria-label="View ' + esc(latest ? latest.title : 'the drop') + '">' +
-        '<video src="' + esc(hero.video) + '"' + (hero.poster ? ' poster="' + esc(hero.poster) + '"' : '') + ' autoplay muted loop playsinline></video></a></section>';
+        '<video src="' + esc(hero.video) + '"' + (hero.poster ? ' poster="' + esc(hero.poster) + '"' : '') + ' autoplay muted loop playsinline></video></a>' + heroBtn + '</section>';
     } else if (hero.image) {
       heroHtml = '<section class="hero-poster"><a href="' + href + '" aria-label="View ' + esc(latest ? latest.title : 'the drop') + '">' +
-        '<img src="' + esc(hero.image) + '" alt="Good taste, high standards. ND ATELIER"></a></section>';
+        '<img src="' + esc(hero.image) + '" alt="Good taste, high standards. ND ATELIER"></a>' + heroBtn + '</section>';
     } else {
       var imgs = (hero.images || []).slice(0, 3);
       heroHtml = '<section class="hero"><div class="hero-imgs" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' +

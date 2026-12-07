@@ -210,3 +210,13 @@ form.cform { display: grid; gap: 18px; margin-top: 28px; max-width: 460px; }
 
 .hero-poster a { display: block; line-height: 0; }
 .hero-poster img, .hero-poster video { width: 100%; height: auto; display: block; }
+
+.hero-poster { position: relative; }
+.hero-btn {
+  position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+  padding: 12px 30px; background: rgba(255,255,255,.94); color: var(--ink);
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.hero-btn:hover { background: var(--ink); color: #fff; }
+@media (max-width: 860px) { .hero-btn { padding: 8px 18px; font-size: 10px; bottom: 4%; } }
