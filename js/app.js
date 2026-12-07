@@ -14,8 +14,8 @@
     if (n == null || n === '') return '';
     return state.site.currency + Number(n).toLocaleString('en-US');
   }
-  function waLink(text) {
-    return 'https://wa.me/' + state.site.whatsapp + '?text=' + encodeURIComponent(text);
+  function mailLink(subject, body) {
+    return 'mailto:' + state.site.orderEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   function byDrop(id) {
     return state.products.filter(function (p) { return p.drop === id; });
@@ -146,7 +146,7 @@
     var full = p.name + ' ' + p.subtitle;
     var cta = p.soldOut
       ? '<a class="btn ghost" href="#/custom">Want something similar? Order custom</a>'
-      : '<a class="btn" href="' + waLink('Hi! I’d like to order: ' + full + ' (' + money(p.price) + ').') + '" target="_blank" rel="noopener">Order on WhatsApp</a>';
+      : '<a class="btn" href="' + mailLink('Order: ' + full, 'Hi! I’d like to order: ' + full + ' (' + money(p.price) + ').\n\nName:\nPhone:\nShipping or pickup:') + '">Order by email</a>';
     return '<div class="product">' +
       '<div class="gallery">' + thumbs + '<div class="stage"><img id="stageImg" src="' + esc(imgs[0]) + '" alt="' + esc(full) + '"></div></div>' +
       '<div class="info">' +
@@ -275,8 +275,8 @@
         }).catch(function () {
           btn.disabled = false; btn.textContent = 'Send request';
           msgEl.innerHTML = 'Something went wrong. Please try again, or <a class="link-u" target="_blank" rel="noopener" href="' +
-            waLink('Hi! I\u2019d like a custom bag.\n\n' + v('c-notes') + '\n\nName: ' + v('c-name') + '\nEmail: ' + v('c-email')) +
-            '">send it on WhatsApp</a>.';
+            mailLink('Custom request \u2014 ' + v('c-name'), v('c-notes') + '\n\nName: ' + v('c-name') + '\nEmail: ' + v('c-email')) +
+            '">send it by email</a>.';
         });
       });
     }
@@ -309,7 +309,7 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('igLink').href = state.site.instagram;
     document.getElementById('ttLink').href = state.site.tiktok;
-    document.getElementById('waLink').href = waLink('Hi!');
+    document.getElementById('waLink').href = 'mailto:' + state.site.orderEmail;
     document.getElementById('fIg').href = state.site.instagram;
     document.getElementById('fTt').href = state.site.tiktok;
     document.getElementById('fMail').href = 'mailto:' + state.site.email;
