@@ -204,6 +204,6 @@ form.cform { display: grid; gap: 18px; margin-top: 28px; max-width: 460px; }
 
 .btn-bit { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; padding: 11px 20px; border: 1px solid var(--line); background: #fff; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: border-color .2s; }
 .btn-bit:hover { border-color: var(--ink); }
-.btn-bit img { height: 26px; width: auto; }
+.btn-bit img { height: 32px; width: auto; border-radius: 6px; }
 .bit-inline { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; margin-left: 6px; }
-.bit-inline img { height: 18px; width: auto; }
+.bit-inline img { height: 22px; width: auto; border-radius: 4px; }
