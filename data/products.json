@@ -118,7 +118,7 @@
       "slug": "envelope-clutch-rose-gold-croc",
       "name": "Envelope Clutch",
       "subtitle": "in Rosé Gold Croc",
-      "price": null,
+      "price": 349,
       "drop": "leather-goods",
       "images": [
         "assets/img/croc-clutch.jpg"
@@ -130,7 +130,7 @@
         "Two magnetic closures",
         "Hand-stitched"
       ],
-      "soldOut": true
+      "soldOut": false
     },
     {
       "slug": "mini-crossbody-mocha",
