@@ -299,8 +299,8 @@
     state.site = res[0];
     state.drops = res[1].drops || [];
     state.reviews = res[2].reviews || [];
-    // order products by drop order (Drop 1, 2, 3 …), leather goods last
-    var order = state.drops.map(function (x) { return x.id; }).concat(['leather-goods']);
+    // order products newest drop first (Drop 3, 2, 1), leather goods last
+    var order = state.drops.map(function (x) { return x.id; }).reverse().concat(['leather-goods']);
     state.products = (res[1].products || []).map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
       var da = order.indexOf(a.p.drop), db = order.indexOf(b.p.drop);
       return (da - db) || (a.i - b.i);
