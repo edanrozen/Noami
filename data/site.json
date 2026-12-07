@@ -47,5 +47,7 @@
     "text": "Shipping available. Free shipping on orders over ₪750."
   },
   "oneOfOne": "One of one — will not be made again.",
-  "bitLink": "https://www.bitpay.co.il/app/me/5C3ABD55-8862-9C2F-B2D2-051CAE64B47BF988"
+  "bitLink": "https://www.bitpay.co.il/app/me/5C3ABD55-8862-9C2F-B2D2-051CAE64B47BF988",
+  "orderCounterUrl": "https://api.counterapi.dev/v1/ndatelier-9c4e1b7a/orders/up",
+  "orderStart": 1000
 }

@@ -147,7 +147,7 @@
     var full = p.name + ' ' + p.subtitle;
     var cta = p.soldOut
       ? '<a class="btn ghost" href="#/custom">Want something similar? Order custom</a>'
-      : '<a class="btn" href="' + mailLink('Order: ' + full, 'Hi! I’d like to order: ' + full + ' (' + money(p.price) + ').\n\nName:\nPhone:\nShipping or pickup:') + '">Order by email</a>';
+      : '<button type="button" class="btn" id="orderBtn">Order now</button>' + orderForm(p);
     return '<div class="product">' +
       '<div class="gallery">' + thumbs + '<div class="stage"><img id="stageImg" src="' + esc(imgs[0]) + '" alt="' + esc(full) + '"></div></div>' +
       '<div class="info">' +
@@ -160,9 +160,97 @@
         '<p>' + esc(p.description) + '</p>' +
         '<ul class="details">' + (p.details || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
         cta +
-        (p.soldOut ? '' : '<a class="btn-bit" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener"><img src="assets/img/bit-logo.svg" alt="bit"><span>Pay ' + money(p.price) + ' with Bit</span></a>') +
         (p.soldOut ? '' : '<p class="note">' + esc(state.site.payment_note) + '</p><p class="note" style="margin-top:6px">' + esc(state.site.shipping.text) + '</p>') +
       '</div></div>';
+  }
+
+  function orderForm(p) {
+    var pay = (state.site.payments || []).map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
+    return '<form class="cform oform" id="oform" hidden>' +
+      '<label>Full name<input id="o-name" type="text" autocomplete="name" required></label>' +
+      '<label>Phone<input id="o-phone" type="tel" autocomplete="tel" required></label>' +
+      '<label>Email<input id="o-email" type="email" autocomplete="email" required></label>' +
+      '<label>Delivery<select id="o-delivery"><option>Shipping</option><option>Pickup</option></select></label>' +
+      '<label id="o-addr-wrap">Delivery address<textarea id="o-addr" rows="2" placeholder="Street, city, zip" required></textarea></label>' +
+      '<label>Payment method<select id="o-pay">' + pay + '</select></label>' +
+      '<label>Notes (optional)<textarea id="o-notes" rows="2"></textarea></label>' +
+      '<button class="btn" type="submit">Place order \u2014 ' + money(p.price) + '</button>' +
+      '<p class="note" id="omsg" role="status" style="margin:0"></p>' +
+      '<p class="note" style="margin:0">Your details are used only to handle this order.</p>' +
+    '</form>';
+  }
+
+  function nextOrderNumber() {
+    var fallback = function () { return '1000-' + Math.random().toString(36).slice(2, 6).toUpperCase(); };
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    return fetch(state.site.orderCounterUrl, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r || typeof r.count !== 'number') throw new Error('bad counter');
+        return String((state.site.orderStart || 1000) - 1 + r.count);
+      })
+      .catch(function () { clearTimeout(timer); return fallback(); });
+  }
+
+  function bindOrder(p) {
+    var btn = document.getElementById('orderBtn');
+    var form = document.getElementById('oform');
+    if (!btn || !form) return;
+    var $ = function (id) { return document.getElementById(id); };
+    btn.addEventListener('click', function () { form.hidden = false; btn.hidden = true; $('o-name').focus(); });
+
+    function sync() {
+      var ship = $('o-delivery').value === 'Shipping';
+      $('o-addr-wrap').hidden = !ship;
+      $('o-addr').required = ship;
+      var cash = /^cash/i.test($('o-pay').value);
+      $('o-pay').setCustomValidity(cash && ship ? 'Cash payment is for pickup only.' : '');
+    }
+    $('o-delivery').addEventListener('change', sync);
+    $('o-pay').addEventListener('change', sync);
+    sync();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (id) { return $(id).value.trim(); };
+      var sub = form.querySelector('button[type=submit]');
+      var msg = $('omsg');
+      var full = p.name + ' ' + p.subtitle;
+      var isBit = /^bit/i.test(v('o-pay'));
+      sub.disabled = true; msg.textContent = '';
+      nextOrderNumber().then(function (num) {
+        var details = {
+          order_number: num, product: full, price: money(p.price),
+          name: v('o-name'), phone: v('o-phone'), email: v('o-email'),
+          delivery: v('o-delivery'), address: $('o-addr-wrap').hidden ? '-' : v('o-addr'),
+          payment: v('o-pay'), notes: v('o-notes') || '-'
+        };
+        var auto = 'Thank you for your order from ND ATELIER.\n\nOrder #' + num + '\n' + full + ' \u2014 ' + money(p.price) +
+          '\nPayment: ' + details.payment + '\n\n' +
+          (isBit ? 'To complete your order, pay with Bit and write order number ' + num + ' in the note:\n' + state.site.bitLink
+                 : 'We\u2019ll contact you shortly with the payment details.');
+        return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(state.site.orderEmail), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({ _subject: 'New order #' + num + ' \u2014 ' + details.name, _template: 'table', _captcha: 'false', _autoresponse: auto }, details))
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!(res.success === true || res.success === 'true')) throw new Error('send failed');
+          form.innerHTML = '<p style="font-family:var(--serif);font-size:22px;margin:0 0 8px">Thank you, ' + esc(details.name.split(' ')[0]) + '.</p>' +
+            '<p style="margin:0">Your order number is <strong>#' + esc(num) + '</strong>. We received your details and sent a confirmation to ' + esc(details.email) + '.</p>' +
+            (isBit
+              ? '<p style="margin:0;color:var(--muted)">One last step: pay ' + esc(money(p.price)) + ' with Bit and write order number ' + esc(num) + ' in the note.</p>' +
+                '<a class="btn-bit" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener"><img src="assets/img/bit-logo.svg" alt="bit"><span>Pay ' + esc(money(p.price)) + ' with Bit</span></a>'
+              : '<p style="margin:0;color:var(--muted)">We\u2019ll contact you shortly with the payment details.</p>');
+        }).catch(function () {
+          sub.disabled = false;
+          var body = Object.keys(details).map(function (k) { return k + ': ' + details[k]; }).join('\n');
+          msg.innerHTML = 'Something went wrong. Please try again, or <a class="link-u" href="' +
+            mailLink('Order #' + num + ' \u2014 ' + full, body) + '">send your order by email</a>.';
+        });
+      });
+    });
   }
 
   function viewCustom() {
@@ -240,6 +328,8 @@
 
   function bindView(top) {
     if (top === 'product') {
+      var cur = state.products.filter(function (x) { return x.slug === location.hash.split('/')[2]; })[0];
+      if (cur) bindOrder(cur);
       var stage = document.getElementById('stageImg');
       document.querySelectorAll('.thumbs button').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -315,7 +405,7 @@
     document.getElementById('fTt').href = state.site.tiktok;
     document.getElementById('fMail').href = 'mailto:' + state.site.email;
     document.getElementById('footInfo').innerHTML =
-      '<div>' + esc(state.site.payment_note) + ' <a class="bit-inline" href="' + esc(state.site.bitLink) + '" target="_blank" rel="noopener"><img src="assets/img/bit-logo.svg" alt="bit"> Pay with Bit</a></div><div>' + esc(state.site.shipping.text) + '</div>';
+      '<div>' + esc(state.site.payment_note) + '</div><div>' + esc(state.site.shipping.text) + '</div>';
     document.getElementById('subNav').innerHTML = state.drops.map(function (d) {
       return '<li><a href="#/lessentiel/' + esc(d.id) + '" data-sub="' + esc(d.id) + '">' + esc(d.title) + '</a></li>';
     }).join('');

@@ -220,3 +220,6 @@ form.cform { display: grid; gap: 18px; margin-top: 28px; max-width: 460px; }
 }
 .hero-btn:hover { background: var(--ink); color: #fff; }
 @media (max-width: 860px) { .hero-btn { padding: 8px 18px; font-size: 10px; bottom: 4%; } }
+
+.cform[hidden], .cform label[hidden] { display: none; }
+.oform { margin-top: 4px; max-width: none; }
