@@ -223,3 +223,4 @@ form.cform { display: grid; gap: 18px; margin-top: 28px; max-width: 460px; }
 
 .cform[hidden], .cform label[hidden] { display: none; }
 .oform { margin-top: 4px; max-width: none; }
+.btn[hidden] { display: none; }
