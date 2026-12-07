@@ -5,17 +5,21 @@
   "whatsapp": "972500000000",
   "bitPhone": "050-000-0000",
   "instagram": "https://www.instagram.com/",
-  "email": "hello@example.com",
-  "payment_note": "Payment is made via Bit. After you send your order we'll reply with the details.",
+  "email": "ndatelier5@gmail.com",
+  "payment_note": "Pay with Bit, PayBox, bank transfer, or cash on pickup — with a cash discount.",
   "custom": {
-    "intro": "Every ND Atelier bag is cut and sewn by hand. Want something that's only yours? Choose the leather, colour and lining and we'll make it to order."
+    "intro": "Every ND Atelier bag is cut and sewn by hand. Want something that's only yours? Choose the leather, colour and lining and we'll make it to order.",
+    "startingPrice": 800
   },
-  "hero": [
-    "assets/img/croc-lifestyle-shoulder.jpg",
-    "assets/img/croc-shoulder.jpg",
-    "assets/img/croc-lifestyle-hand.jpg"
-  ],
-  "featuredDrop": "drop-1",
+  "hero": {
+    "images": [
+      "assets/img/black-croc.jpg",
+      "assets/img/black-crackle.jpg"
+    ],
+    "video": "",
+    "caption": ""
+  },
+  "featuredDrop": "drop-3",
   "orderEmail": "ndatelier5@gmail.com",
   "about": {
     "title": "About us",
@@ -29,5 +33,17 @@
   "lessentiel": {
     "subtitle": "the essential, in French",
     "text": "The bag you can wear everywhere. It will stay with you for many years, because everything is genuine leather and handcrafted. Our first collection."
-  }
+  },
+  "tiktok": "https://www.tiktok.com/",
+  "payments": [
+    "Bit",
+    "PayBox",
+    "Bank transfer",
+    "Cash on pickup (cash discount)"
+  ],
+  "shipping": {
+    "freeOver": 750,
+    "text": "Shipping available. Free shipping on orders over ₪750."
+  },
+  "oneOfOne": "One of one — will not be made again."
 }

@@ -21,20 +21,21 @@
     <a href="#/" class="logo"><img src="assets/img/logo.png" alt="ND ATELIER"></a>
     <ul class="nav">
       <li><a href="#/custom" data-route="custom">Custom</a></li>
-      <li class="has-sub" data-open="shop,lessentiel,accessories">
+      <li class="has-sub" data-open="shop,lessentiel,leather-goods">
         <a href="#/shop" data-route="shop">Shop all</a>
         <ul class="sub">
           <li class="has-sub" data-open="lessentiel">
             <a href="#/lessentiel" data-route="lessentiel">L’essentiel</a>
             <ul class="sub" id="subNav"></ul>
           </li>
-          <li><a href="#/accessories" data-route="accessories">Accessories</a></li>
+          <li><a href="#/leather-goods" data-route="leather-goods">Leather goods</a></li>
         </ul>
       </li>
       <li><a href="#/about" data-route="about">About us</a></li>
     </ul>
     <div class="side-foot">
       <a href="#" id="igLink" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" id="ttLink" target="_blank" rel="noopener">TikTok</a>
       <a href="#" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </nav>
@@ -42,8 +43,13 @@
   <main id="app" tabindex="-1"></main>
 
   <footer class="footer">
-    <div>© <span id="year"></span> ND ATELIER</div>
-    <div id="payNote"></div>
+    <div class="foot-brand">© <span id="year"></span> ND ATELIER</div>
+    <div class="foot-links">
+      <a href="#" id="fIg" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" id="fTt" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" id="fMail">Email</a>
+    </div>
+    <div class="foot-info" id="footInfo"></div>
   </footer>
 
   <script src="js/app.js"></script>

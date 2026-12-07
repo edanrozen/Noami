@@ -2,7 +2,7 @@
   'use strict';
 
   var app = document.getElementById('app');
-  var state = { site: null, drops: [], products: [] };
+  var state = { site: null, drops: [], products: [], reviews: [] };
 
   // ---------- helpers ----------
   function esc(s) {
@@ -36,7 +36,8 @@
       '</div>' +
       '<h3>' + esc(p.name) + '</h3>' +
       '<p class="sub-t">' + esc(p.subtitle) + '</p>' +
-      '<p class="price">' + (p.soldOut ? 'Sold out' : money(p.price)) + '</p>' +
+      (p.soldOut ? '' : '<p class="price">' + money(p.price) + '</p>') +
+      '<p class="one">One of one</p>' +
     '</a>';
   }
   function grid(list) {
@@ -57,18 +58,37 @@
   // ---------- views ----------
   function viewHome() {
     var latest = state.drops.filter(function (d) { return d.id === state.site.featuredDrop; })[0] ||
-      state.drops.filter(function (d) { return d.id !== 'more' && byDrop(d.id).length; }).pop();
+      state.drops[state.drops.length - 1];
     var feat = latest ? byDrop(latest.id) : state.products.slice(0, 3);
-    var heroImgs = (state.site.hero || []).slice(0, 3);
+    var hero = state.site.hero || {};
+    var media;
+    if (hero.video) {
+      media = '<video class="hero-video" src="' + esc(hero.video) + '"' + (hero.poster ? ' poster="' + esc(hero.poster) + '"' : '') +
+        ' autoplay muted loop playsinline></video>';
+    } else {
+      var imgs = (hero.images || []).slice(0, 3);
+      media = '<div class="hero-imgs" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' +
+        imgs.map(function (s) { return '<img src="' + esc(s) + '" alt="">'; }).join('') + '</div>';
+    }
+    var reviews = state.reviews.length
+      ? '<section class="section" style="padding-top:0"><div class="section-head"><div><div class="eyebrow">Customers</div><h2>Customer reviews</h2></div></div>' +
+        '<div class="reviews">' + state.reviews.map(function (r) {
+          return '<figure class="review">' +
+            (r.image ? '<img src="' + esc(r.image) + '" alt="Customer review" loading="lazy">' : '') +
+            (r.text ? '<blockquote>' + esc(r.text) + '</blockquote>' : '') +
+            (r.name ? '<figcaption>' + esc(r.name) + '</figcaption>' : '') +
+          '</figure>';
+        }).join('') + '</div></section>'
+      : '';
     return '' +
-      '<section class="hero">' +
-        heroImgs.map(function (s) { return '<img src="' + esc(s) + '" alt="">'; }).join('') +
+      '<section class="hero">' + media +
         '<div class="hero-text">' +
           '<h1>' + esc(latest ? latest.title : 'New in') + '</h1>' +
-          '<p>' + esc(state.site.tagline) + '</p>' +
+          '<p>' + esc(hero.caption || state.site.tagline) + '</p>' +
           '<a class="btn-line" href="#/lessentiel' + (latest ? '/' + latest.id : '') + '">View the drop</a>' +
         '</div>' +
       '</section>' +
+      '<div class="strip">' + esc(state.site.shipping.text) + '</div>' +
       '<section class="section">' +
         '<div class="section-head"><div><div class="eyebrow">Latest</div><h2>' + esc(latest ? latest.title : 'New in') + '</h2></div>' +
         '<a class="link-u" href="#/shop">Shop all</a></div>' + grid(feat) +
@@ -76,19 +96,20 @@
       '<section class="section" style="padding-top:0">' +
         '<div class="tiles">' +
           tile('#/lessentiel', 'assets/img/mocha-open.jpg', 'L’essentiel', 'The everyday bag, in drops') +
-          tile('#/custom', 'assets/img/croc-lifestyle-hand.jpg', 'Custom', 'Made to order, just for you') +
-          tile('#/shop', 'assets/img/black-croc.jpg', 'Shop all', 'Every piece') +
+          tile('#/custom', 'assets/img/croc-lifestyle-hand.jpg', 'Custom', 'Made to order, from ' + state.site.currency + state.site.custom.startingPrice) +
+          tile('#/leather-goods', 'assets/img/croc-clutch.jpg', 'Leather goods', 'Small pieces') +
         '</div>' +
-      '</section>';
+      '</section>' + reviews;
   }
   function tile(href, img, title, note) {
     return '<a class="tile" href="' + href + '"><img src="' + esc(img) + '" alt="" loading="lazy">' +
       '<div class="cap"><strong>' + esc(title) + '</strong><span>' + esc(note) + '</span></div></a>';
   }
 
-  function viewAccessories() {
-    return '<div class="page"><div class="page-head"><div class="eyebrow">ND ATELIER</div><h1>Accessories</h1></div>' +
-      grid(byDrop('accessories')) + '</div>';
+  function viewLeatherGoods() {
+    return '<div class="page"><div class="page-head"><div class="eyebrow">ND ATELIER</div><h1>Leather goods</h1>' +
+      '<p>' + esc(state.site.oneOfOne) + '</p></div>' +
+      grid(byDrop('leather-goods')) + '</div>';
   }
 
   function viewShop() {
@@ -108,7 +129,7 @@
         }).join('') + '</div></div>';
     }
     if (which === 'all') {
-      list = state.products.filter(function (p) { return p.drop !== 'accessories'; }); title = 'All';
+      list = state.products.filter(function (p) { return p.drop !== 'leather-goods'; }); title = 'All';
     }
     else { list = byDrop(which); title = dropTitle(which) || 'L’essentiel'; }
     return '<div class="page"><div class="page-head"><div class="eyebrow">L’essentiel</div><h1>' + esc(title) + '</h1></div>' +
@@ -124,20 +145,21 @@
     }).join('') + '</div>' : '';
     var full = p.name + ' ' + p.subtitle;
     var cta = p.soldOut
-      ? '<a class="btn ghost" href="' + waLink('Hi! I’d love to know when "' + full + '" is back.') + '" target="_blank" rel="noopener">Ask about availability</a>'
+      ? '<a class="btn ghost" href="#/custom">Want something similar? Order custom</a>'
       : '<a class="btn" href="' + waLink('Hi! I’d like to order: ' + full + ' (' + money(p.price) + ').') + '" target="_blank" rel="noopener">Order on WhatsApp</a>';
     return '<div class="product">' +
       '<div class="gallery">' + thumbs + '<div class="stage"><img id="stageImg" src="' + esc(imgs[0]) + '" alt="' + esc(full) + '"></div></div>' +
       '<div class="info">' +
-        (p.drop === 'accessories'
-          ? '<a class="back" href="#/accessories">← Accessories</a>'
+        (p.drop === 'leather-goods'
+          ? '<a class="back" href="#/leather-goods">← Leather goods</a>'
           : '<a class="back" href="#/lessentiel/' + esc(p.drop) + '">← ' + esc(dropTitle(p.drop) || 'Back') + '</a>') +
         '<h1>' + esc(p.name) + '</h1><p class="sub-t">' + esc(p.subtitle) + '</p>' +
-        '<p class="price">' + (p.soldOut ? 'Sold out' : money(p.price)) + '</p>' +
+        (p.soldOut ? '<p class="price sold">Sold out</p>' : '<p class="price">' + money(p.price) + '</p>') +
+        '<p class="oneofone">' + esc(state.site.oneOfOne) + '</p>' +
         '<p>' + esc(p.description) + '</p>' +
         '<ul class="details">' + (p.details || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
         cta +
-        '<p class="note">' + esc(state.site.payment_note) + '</p>' +
+        (p.soldOut ? '' : '<p class="note">' + esc(state.site.payment_note) + '</p><p class="note" style="margin-top:6px">' + esc(state.site.shipping.text) + '</p>') +
       '</div></div>';
   }
 
@@ -147,6 +169,7 @@
       '<div class="photo"><img src="assets/img/croc-lifestyle-shoulder.jpg" alt="" style="object-position:55% 70%"></div>' +
       '<div><div class="eyebrow">Made to order</div><h1 style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:6px 0 0">Custom</h1>' +
         '<p style="color:var(--muted);max-width:460px">' + esc(c.intro) + '</p>' +
+        '<p class="oneofone">Starting from ' + esc(state.site.currency) + esc(c.startingPrice) + ' per bag.</p>' +
         '<form class="cform" id="cform">' +
           '<label>Full name<input id="c-name" type="text" autocomplete="name" required></label>' +
           '<label>Email<input id="c-email" type="email" autocomplete="email" required></label>' +
@@ -155,6 +178,7 @@
           '<p class="note" id="cmsg" role="status" style="margin:0"></p>' +
         '</form>' +
         '<p class="note">' + esc(state.site.payment_note) + '</p>' +
+        '<p class="note" style="margin-top:6px">' + esc(state.site.shipping.text) + '</p>' +
       '</div></div>';
   }
 
@@ -182,7 +206,7 @@
     else if (top === 'lessentiel') html = viewEssentiel(parts[1]);
     else if (top === 'product') html = viewProduct(parts[1]);
     else if (top === 'custom') html = viewCustom();
-    else if (top === 'accessories') html = viewAccessories();
+    else if (top === 'leather-goods') html = viewLeatherGoods();
     else if (top === 'about') html = viewAbout();
     else html = viewNotFound();
     app.innerHTML = html;
@@ -190,7 +214,7 @@
     var navTop = top;
     if (top === 'product') {
       var cur = state.products.filter(function (x) { return x.slug === parts[1]; })[0];
-      navTop = cur && cur.drop === 'accessories' ? 'accessories' : 'lessentiel';
+      navTop = cur && cur.drop === 'leather-goods' ? 'leather-goods' : 'lessentiel';
     }
     setActiveNav(navTop, parts[1]);
     bindView(top);
@@ -199,7 +223,7 @@
   }
 
   function setActiveNav(top, sub) {
-    var inShop = ['shop', 'lessentiel', 'accessories'].indexOf(top) > -1;
+    var inShop = ['shop', 'lessentiel', 'leather-goods'].indexOf(top) > -1;
     document.querySelectorAll('.nav a[data-route]').forEach(function (a) {
       var r = a.dataset.route;
       a.classList.toggle('active', r === top || (r === 'shop' && inShop));
@@ -268,16 +292,28 @@
   // ---------- boot ----------
   Promise.all([
     fetch('data/site.json').then(function (r) { return r.json(); }),
-    fetch('data/products.json').then(function (r) { return r.json(); })
+    fetch('data/products.json').then(function (r) { return r.json(); }),
+    fetch('data/reviews.json').then(function (r) { return r.json(); }).catch(function () { return { reviews: [] }; })
   ]).then(function (res) {
     state.site = res[0];
     state.drops = res[1].drops || [];
-    state.products = res[1].products || [];
+    state.reviews = res[2].reviews || [];
+    // order products by drop order (Drop 1, 2, 3 …), leather goods last
+    var order = state.drops.map(function (x) { return x.id; }).concat(['leather-goods']);
+    state.products = (res[1].products || []).map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+      var da = order.indexOf(a.p.drop), db = order.indexOf(b.p.drop);
+      return (da - db) || (a.i - b.i);
+    }).map(function (x) { return x.p; });
 
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('payNote').textContent = 'Payments via Bit';
     document.getElementById('igLink').href = state.site.instagram;
+    document.getElementById('ttLink').href = state.site.tiktok;
     document.getElementById('waLink').href = waLink('Hi!');
+    document.getElementById('fIg').href = state.site.instagram;
+    document.getElementById('fTt').href = state.site.tiktok;
+    document.getElementById('fMail').href = 'mailto:' + state.site.email;
+    document.getElementById('footInfo').innerHTML =
+      '<div>' + esc(state.site.payment_note) + '</div><div>' + esc(state.site.shipping.text) + '</div>';
     document.getElementById('subNav').innerHTML = state.drops.map(function (d) {
       return '<li><a href="#/lessentiel/' + esc(d.id) + '" data-sub="' + esc(d.id) + '">' + esc(d.title) + '</a></li>';
     }).join('');

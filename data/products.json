@@ -17,12 +17,6 @@
       "title": "Drop 3",
       "cover": "assets/img/black-croc.jpg",
       "note": "Croc & crackle."
-    },
-    {
-      "id": "more",
-      "title": "More",
-      "cover": "assets/img/navy-crossbody.jpg",
-      "note": "Crossbodies & clutches."
     }
   ],
   "products": [
@@ -30,7 +24,7 @@
       "slug": "lessentiel-07-rose-gold-croc",
       "name": "L'essentiel 01",
       "subtitle": "in Rosé Gold Croc",
-      "price": 890,
+      "price": null,
       "drop": "drop-1",
       "images": [
         "assets/img/croc-shoulder.jpg",
@@ -44,13 +38,13 @@
         "Magnetic snap closure",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "lessentiel-01-mocha",
       "name": "L'essentiel 02",
       "subtitle": "in Mocha Leather",
-      "price": 720,
+      "price": null,
       "drop": "drop-2",
       "images": [
         "assets/img/mocha-front.jpg",
@@ -63,13 +57,13 @@
         "Magnetic snap closure",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "lessentiel-02-burgundy",
       "name": "L'essentiel 03",
       "subtitle": "in Burgundy Leather",
-      "price": 720,
+      "price": null,
       "drop": "drop-2",
       "images": [
         "assets/img/burgundy-front.jpg",
@@ -82,13 +76,13 @@
         "Magnetic snap closure",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "lessentiel-03-black-emerald",
       "name": "L'essentiel 04",
       "subtitle": "in Black & Emerald",
-      "price": 760,
+      "price": null,
       "drop": "drop-2",
       "images": [
         "assets/img/black-emerald.jpg"
@@ -100,13 +94,13 @@
         "Magnetic snap closure",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "lessentiel-04-teal-python",
       "name": "L'essentiel 05",
       "subtitle": "in Teal Python",
-      "price": 980,
+      "price": null,
       "drop": "drop-2",
       "images": [
         "assets/img/teal-python.jpg"
@@ -118,14 +112,14 @@
         "Magnetic snap closure",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "envelope-clutch-rose-gold-croc",
       "name": "Envelope Clutch",
       "subtitle": "in Rosé Gold Croc",
-      "price": 640,
-      "drop": "accessories",
+      "price": null,
+      "drop": "leather-goods",
       "images": [
         "assets/img/croc-clutch.jpg"
       ],
@@ -136,13 +130,13 @@
         "Two magnetic closures",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "mini-crossbody-mocha",
       "name": "Mini Crossbody",
       "subtitle": "in Mocha Leather",
-      "price": 680,
+      "price": null,
       "drop": "drop-2",
       "images": [
         "assets/img/mocha-crossbody.jpg"
@@ -153,13 +147,13 @@
         "Long knotted strap",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     },
     {
       "slug": "lessentiel-05-black-croc",
       "name": "L'essentiel 06",
       "subtitle": "in Black Croc",
-      "price": 940,
+      "price": 640,
       "drop": "drop-3",
       "images": [
         "assets/img/black-croc.jpg"
@@ -177,7 +171,7 @@
       "slug": "lessentiel-06-black-crackle",
       "name": "L'essentiel 07",
       "subtitle": "in Black Crackle",
-      "price": 760,
+      "price": 620,
       "drop": "drop-3",
       "images": [
         "assets/img/black-crackle.jpg"
@@ -195,8 +189,8 @@
       "slug": "mini-crossbody-navy",
       "name": "Mini Crossbody",
       "subtitle": "in Navy Leather",
-      "price": 680,
-      "drop": "more",
+      "price": null,
+      "drop": "leather-goods",
       "images": [
         "assets/img/navy-crossbody.jpg"
       ],
@@ -206,7 +200,7 @@
         "Long knotted strap",
         "Hand-stitched"
       ],
-      "soldOut": false
+      "soldOut": true
     }
   ]
 }
