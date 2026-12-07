@@ -61,14 +61,20 @@
       state.drops[state.drops.length - 1];
     var feat = latest ? byDrop(latest.id) : state.products.slice(0, 3);
     var hero = state.site.hero || {};
-    var media;
+    var href = '#/lessentiel' + (latest ? '/' + latest.id : '');
+    var heroHtml;
     if (hero.video) {
-      media = '<video class="hero-video" src="' + esc(hero.video) + '"' + (hero.poster ? ' poster="' + esc(hero.poster) + '"' : '') +
-        ' autoplay muted loop playsinline></video>';
+      heroHtml = '<section class="hero-poster"><a href="' + href + '" aria-label="View ' + esc(latest ? latest.title : 'the drop') + '">' +
+        '<video src="' + esc(hero.video) + '"' + (hero.poster ? ' poster="' + esc(hero.poster) + '"' : '') + ' autoplay muted loop playsinline></video></a></section>';
+    } else if (hero.image) {
+      heroHtml = '<section class="hero-poster"><a href="' + href + '" aria-label="View ' + esc(latest ? latest.title : 'the drop') + '">' +
+        '<img src="' + esc(hero.image) + '" alt="Good taste, high standards. ND ATELIER"></a></section>';
     } else {
       var imgs = (hero.images || []).slice(0, 3);
-      media = '<div class="hero-imgs" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' +
-        imgs.map(function (s) { return '<img src="' + esc(s) + '" alt="">'; }).join('') + '</div>';
+      heroHtml = '<section class="hero"><div class="hero-imgs" style="grid-template-columns:repeat(' + imgs.length + ',1fr)">' +
+        imgs.map(function (s) { return '<img src="' + esc(s) + '" alt="">'; }).join('') + '</div>' +
+        '<div class="hero-text"><h1>' + esc(latest ? latest.title : 'New in') + '</h1><p>' + esc(hero.caption || state.site.tagline) + '</p>' +
+        '<a class="btn-line" href="' + href + '">View the drop</a></div></section>';
     }
     var reviews = state.reviews.length
       ? '<section class="section" style="padding-top:0"><div class="section-head"><div><div class="eyebrow">Customers</div><h2>Customer reviews</h2></div></div>' +
@@ -81,13 +87,7 @@
         }).join('') + '</div></section>'
       : '';
     return '' +
-      '<section class="hero">' + media +
-        '<div class="hero-text">' +
-          '<h1>' + esc(latest ? latest.title : 'New in') + '</h1>' +
-          '<p>' + esc(hero.caption || state.site.tagline) + '</p>' +
-          '<a class="btn-line" href="#/lessentiel' + (latest ? '/' + latest.id : '') + '">View the drop</a>' +
-        '</div>' +
-      '</section>' +
+      heroHtml +
       '<div class="strip">' + esc(state.site.shipping.text) + '</div>' +
       '<section class="section">' +
         '<div class="section-head"><div><div class="eyebrow">Latest</div><h2>' + esc(latest ? latest.title : 'New in') + '</h2></div>' +

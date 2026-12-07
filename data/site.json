@@ -11,11 +11,13 @@
     "startingPrice": 800
   },
   "hero": {
+    "image": "assets/img/hero.jpg",
+    "video": "",
+    "poster": "assets/img/hero.jpg",
     "images": [
       "assets/img/black-croc.jpg",
       "assets/img/black-crackle.jpg"
     ],
-    "video": "",
     "caption": ""
   },
   "featuredDrop": "drop-3",

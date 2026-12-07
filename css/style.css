@@ -207,3 +207,6 @@ form.cform { display: grid; gap: 18px; margin-top: 28px; max-width: 460px; }
 .btn-bit img { height: 32px; width: auto; border-radius: 6px; }
 .bit-inline { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; margin-left: 6px; }
 .bit-inline img { height: 22px; width: auto; border-radius: 4px; }
+
+.hero-poster a { display: block; line-height: 0; }
+.hero-poster img, .hero-poster video { width: 100%; height: auto; display: block; }
